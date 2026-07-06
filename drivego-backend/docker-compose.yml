@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: drivego_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: drivego_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - drivego_pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: drivego_api
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/drivego_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: drivegoSecretKey2026DrivegoSecretKey2026DrivegoSecretKey2026DrivegoSecretKey2026
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:4200,http://localhost:8081
+    ports:
+      - "8080:8080"
+
+volumes:
+  drivego_pgdata:

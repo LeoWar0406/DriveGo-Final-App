@@ -1,0 +1,20 @@
+<header class="nav" role="banner">
+  <a routerLink="/" class="brand" aria-label="Ir al inicio de DriveGo">
+    <span class="brand-icon">DG</span>
+    <span>DriveGo</span>
+  </a>
+
+  <nav class="links" aria-label="Navegación principal">
+    <a routerLink="/escuelas" routerLinkActive="active">Escuelas</a>
+    <a *ngIf="auth.isAuthenticated()" routerLink="/mis-reservas" routerLinkActive="active">Mis reservas</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/reportes" routerLinkActive="active">Reportes</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/reservas" routerLinkActive="active" class="hide-mobile">Admin reservas</a>
+    <a *ngIf="auth.isAdmin()" routerLink="/admin/usuarios" routerLinkActive="active" class="hide-mobile">Usuarios</a>
+  </nav>
+
+  <div class="nav-actions">
+    <span *ngIf="auth.isAuthenticated()" class="user-chip" aria-label="Usuario conectado">{{ auth.getNombre() }}</span>
+    <a *ngIf="!auth.isAuthenticated()" mat-flat-button color="primary" routerLink="/login">Iniciar sesión</a>
+    <button *ngIf="auth.isAuthenticated()" mat-stroked-button color="primary" (click)="auth.logout()" aria-label="Cerrar sesión">Salir</button>
+  </div>
+</header>

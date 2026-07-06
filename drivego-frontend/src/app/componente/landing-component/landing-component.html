@@ -1,0 +1,207 @@
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-shell page">
+    <div class="hero-copy">
+      <span class="eyebrow">DRIVEGO · Plataforma web responsive</span>
+      <h1 id="hero-title">Encuentra la mejor escuela de manejo y reserva tu clase</h1>
+      <p class="lead">Compara precios, ubicacion, disponibilidad y escuelas confiables en un solo lugar. DriveGo integra reservas, seguridad JWT, reportes administrativos y servicios externos de ubicacion y clima.</p>
+      <div class="actions">
+        <a mat-flat-button color="primary" routerLink="/escuelas" aria-label="Explorar escuelas de manejo">Explorar escuelas</a>
+        <a mat-stroked-button color="primary" routerLink="/login" aria-label="Iniciar sesion para reservar">Iniciar sesion</a>
+      </div>
+      <div class="proof" aria-label="Resumen de funcionalidades principales">
+        <article><strong>JWT</strong><span>login y roles</span></article>
+        <article><strong>2 APIs</strong><span>mapa y clima</span></article>
+        <article><strong>Admin</strong><span>reportes</span></article>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Ilustracion de DriveGo">
+      <div class="pin pin-one"><mat-icon>place</mat-icon></div>
+      <div class="pin pin-two"><mat-icon>school</mat-icon></div>
+      <div class="circle circle-one"></div>
+      <div class="circle circle-two"></div>
+      <div class="car-card">
+        <div class="car-window"></div>
+        <div class="car-body">
+          <span class="car-light"></span>
+          <span class="car-door"></span>
+          <span class="car-light back"></span>
+        </div>
+        <span class="wheel left"></span>
+        <span class="wheel right"></span>
+      </div>
+      <div class="mini-panel floating-panel">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Reserva confirmada</strong>
+          <small>Clase practica · 07:00 PM</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page sprint-section" aria-labelledby="sprint-title">
+  <div class="section-head">
+    <span class="eyebrow blue">FUNCIONES IMPLEMENTADAS</span>
+    <h2 id="sprint-title">Una app coherente con los flujos del trabajo final</h2>
+    <p>La landing dirige al usuario hacia las funciones reales del sistema: catalogo de escuelas, autenticacion, reservas, mis reservas y panel administrativo.</p>
+  </div>
+
+  <div class="sprint-grid">
+    <article class="mock-card landing-preview">
+      <div class="mock-top"><strong>DriveGo</strong><nav>Inicio · Escuelas · Reservas</nav></div>
+      <div class="mock-content two-cols">
+        <div>
+          <h3>Encuentra escuelas cerca de ti</h3>
+          <p>Busqueda, filtros y comparacion.</p>
+          <span class="mock-button">Explorar escuelas</span>
+        </div>
+        <div class="mini-car"><span></span></div>
+      </div>
+    </article>
+
+    <article class="mock-card login-preview">
+      <div class="card-title">Login seguro</div>
+      <div class="input-line"></div>
+      <div class="input-line short"></div>
+      <span class="mock-button full">Iniciar sesion</span>
+      <small>JWT + roles USER / ADMIN</small>
+    </article>
+
+    <article class="mock-card login-preview">
+      <div class="card-title">Registro de usuario</div>
+      <div class="input-row"><span></span><span></span></div>
+      <div class="input-line"></div>
+      <div class="input-line"></div>
+      <span class="mock-button full">Registrarme</span>
+    </article>
+  </div>
+</section>
+
+<section class="catalog-strip" aria-labelledby="catalog-title">
+  <div class="page">
+    <div class="section-head compact">
+      <span class="eyebrow blue">CATALOGO</span>
+      <h2 id="catalog-title">Listado, filtros y detalle de escuela</h2>
+      <p>El usuario compara opciones antes de reservar. Esta vista conecta con los endpoints de escuelas y servicios externos.</p>
+    </div>
+    <div class="catalog-layout">
+      <aside class="filters mock-card">
+        <strong>Filtros</strong>
+        <label>Distrito</label><div class="select-line">Santiago de Surco</div>
+        <label>Precio</label><div class="select-line">Menor a mayor</div>
+        <label>Licencia</label><div class="select-line">Todos</div>
+      </aside>
+      <div class="school-cards">
+        <article class="school-card" *ngFor="let school of schools">
+          <div class="school-logo"><mat-icon>directions_car</mat-icon></div>
+          <strong>{{ school.name }}</strong>
+          <small>{{ school.district }}</small>
+          <div class="stars">★ {{ school.score }} · {{ school.tag }}</div>
+          <b>Desde {{ school.price }}</b>
+        </article>
+      </div>
+      <article class="detail-card mock-card">
+        <div class="detail-img"><mat-icon>location_on</mat-icon></div>
+        <h3>Maneja Seguro</h3>
+        <p>Escuela con instructores certificados y clases practicas.</p>
+        <ul>
+          <li>Precio desde S/ 400</li>
+          <li>Clima referencial disponible</li>
+          <li>Reserva protegida con login</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page reservation-section" aria-labelledby="reservation-title">
+  <div class="section-head compact">
+    <span class="eyebrow blue">RESERVAS</span>
+    <h2 id="reservation-title">Horarios, confirmacion y seguimiento</h2>
+    <p>El flujo de reserva se mantiene simple: elegir escuela, registrar fecha/hora y consultar el estado desde Mis reservas.</p>
+  </div>
+  <div class="reservation-grid">
+    <article class="mock-card schedule-card">
+      <h3>Selecciona la fecha</h3>
+      <div class="date-line">24/05/2026 <mat-icon>calendar_month</mat-icon></div>
+      <div class="hours">
+        <span>07:00 AM</span><span>08:00 AM</span><span>10:00 AM</span><span>02:00 PM</span><span>04:00 PM</span><span class="selected">07:00 PM</span>
+      </div>
+    </article>
+    <article class="mock-card summary-card">
+      <h3>Resumen de reserva</h3>
+      <p><b>Escuela:</b> Maneja Seguro</p>
+      <p><b>Fecha:</b> 24/05/2026</p>
+      <p><b>Hora:</b> 07:00 PM</p>
+      <p><b>Estado:</b> Pendiente</p>
+      <span class="mock-button full">Confirmar reserva</span>
+    </article>
+    <article class="mock-card success-card">
+      <mat-icon>check_circle</mat-icon>
+      <h3>Reserva realizada con exito</h3>
+      <p>El usuario puede revisar o cancelar su reserva desde la aplicacion.</p>
+      <a routerLink="/mis-reservas">Ver mis reservas</a>
+    </article>
+  </div>
+</section>
+
+<section class="admin-section" aria-labelledby="admin-title">
+  <div class="page admin-layout">
+    <div>
+      <span class="eyebrow light">SPRINT 5 · PANEL ADMINISTRATIVO</span>
+      <h2 id="admin-title">Gestion, reportes y evidencias para la rubrica</h2>
+      <p>El administrador puede revisar metricas, escuelas, usuarios y reservas. Esto permite sustentar funcionalidades de reportes y toma de decisiones.</p>
+      <div class="actions">
+        <a mat-flat-button color="primary" routerLink="/admin/reportes">Ver reportes</a>
+        <a mat-stroked-button color="primary" routerLink="/admin/reservas">Gestionar reservas</a>
+      </div>
+    </div>
+    <div class="dashboard mock-card">
+      <aside>
+        <strong>DriveGo Admin</strong>
+        <span>Dashboard</span><span>Usuarios</span><span>Escuelas</span><span>Reservas</span><span>Reportes</span>
+      </aside>
+      <main>
+        <div class="kpis"><article><b>125</b><small>Usuarios</small></article><article><b>28</b><small>Escuelas</small></article><article><b>342</b><small>Reservas</small></article></div>
+        <div class="bars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<section class="page benefits-section" aria-labelledby="benefits-title">
+  <div class="section-head compact">
+    <span class="eyebrow blue">ARQUITECTURA</span>
+    <h2 id="benefits-title">Preparado para cumplir la rubrica del TF</h2>
+  </div>
+  <div class="benefit-grid">
+    <article *ngFor="let benefit of benefits" class="benefit-card">
+      <mat-icon aria-hidden="true">{{ benefit.icon }}</mat-icon>
+      <h3>{{ benefit.title }}</h3>
+      <p>{{ benefit.text }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="flow-section" aria-labelledby="flow-title">
+  <div class="page flow-layout">
+    <div>
+      <span class="eyebrow light">USER FLOW</span>
+      <h2 id="flow-title">Del landing page a la reserva confirmada</h2>
+      <p>La experiencia se alinea con los user stories del proyecto: buscar escuela, comparar, reservar, consultar reservas y gestionar informacion como administrador.</p>
+    </div>
+    <div class="flow-card">
+      <article *ngFor="let item of flow"><strong>{{ item.title }}</strong><span>{{ item.text }}</span></article>
+    </div>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <div class="page footer-content">
+    <strong>DriveGo</strong>
+    <span>Proyecto academico UPC · Arquitectura de Aplicaciones Web</span>
+    <a routerLink="/terminos">Terminos y condiciones</a>
+  </div>
+</footer>

@@ -1,0 +1,6 @@
+services:
+  drivego_frontend:
+    build: .
+    container_name: drivego_frontend
+    ports:
+      - "8081:80"

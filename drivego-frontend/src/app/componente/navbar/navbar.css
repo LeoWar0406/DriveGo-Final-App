@@ -1,0 +1,9 @@
+.nav { position: sticky; top: 0; z-index: 100; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 clamp(16px, 4vw, 52px); background: rgba(255,255,255,.86); border-bottom: 1px solid rgba(11,61,145,.08); backdrop-filter: blur(14px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--drivego-dark); font-size: 1.35rem; font-weight: 900; letter-spacing: -.4px; }
+.brand-icon { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--drivego-primary), var(--drivego-accent)); box-shadow: 0 12px 30px rgba(11,61,145,.24); font-size: .85rem; }
+.links { display: flex; align-items: center; gap: 4px; }
+.links a { padding: 10px 12px; border-radius: 999px; color: #45617e; font-weight: 700; }
+.links a.active, .links a:hover { background: #eaf4ff; color: var(--drivego-primary); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.user-chip { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 8px 12px; background: #eef9f6; color: #066b50; border-radius: 999px; font-weight: 700; }
+@media (max-width: 900px) { .nav { height: auto; min-height: 72px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; } .links { order: 3; width: 100%; overflow-x: auto; } }

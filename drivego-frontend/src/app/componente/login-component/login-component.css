@@ -1,0 +1,9 @@
+.auth-page { min-height: calc(100vh - 72px); display: grid; grid-template-columns: 1fr 440px; gap: 44px; align-items: center; width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0; }
+.auth-copy h1 { font-size: clamp(2.6rem, 5vw, 5rem); line-height: .98; letter-spacing: -2px; margin: 20px 0; }
+.auth-copy p { color: #526c86; line-height: 1.7; }
+.demo { padding: 18px; margin-top: 20px; line-height: 1.8; }
+.auth-card { border-radius: 28px; overflow: hidden; padding: 10px 6px 22px; box-shadow: 0 24px 70px rgba(7,27,51,.12); }
+.form { padding: 24px 18px 8px; display: grid; gap: 10px; }
+.error { margin: 12px 22px; padding: 12px; border-radius: 14px; background: #ffe8eb; color: #9d1020; font-weight: 700; }
+.back { display: block; text-align: center; color: var(--drivego-primary); font-weight: 800; margin-top: 10px; }
+@media (max-width: 900px) { .auth-page { grid-template-columns: 1fr; } }

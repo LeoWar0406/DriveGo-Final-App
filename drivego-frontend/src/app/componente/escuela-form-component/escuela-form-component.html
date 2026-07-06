@@ -1,0 +1,26 @@
+<section class="page form-page">
+  <div>
+    <span class="badge">Panel administrador</span>
+    <h1 class="section-title">{{ id ? 'Editar escuela' : 'Nueva escuela' }}</h1>
+    <p class="section-subtitle">Gestiona el catálogo que verán los usuarios. Puedes completar coordenadas manualmente o usar la API externa de geocodificación.</p>
+  </div>
+  <mat-card class="form-card">
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="grid-form" aria-label="Formulario de escuela">
+      <mat-form-field appearance="outline"><mat-label>Nombre</mat-label><input matInput formControlName="nombre"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Ciudad</mat-label><input matInput formControlName="ciudad"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Distrito</mat-label><input matInput formControlName="distrito"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Dirección</mat-label><input matInput formControlName="direccion"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Teléfono</mat-label><input matInput formControlName="telefono"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Precio</mat-label><input matInput type="number" formControlName="precio"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Latitud</mat-label><input matInput type="number" formControlName="latitud"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Longitud</mat-label><input matInput type="number" formControlName="longitud"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Calificación</mat-label><input matInput type="number" step="0.1" formControlName="calificacionPromedio"></mat-form-field>
+      <mat-form-field appearance="outline" class="span-2"><mat-label>Descripción</mat-label><textarea matInput rows="4" formControlName="descripcion"></textarea></mat-form-field>
+      <mat-checkbox formControlName="activa">Escuela activa</mat-checkbox>
+      <div class="actions span-2">
+        <button mat-stroked-button color="primary" type="button" (click)="geocodificar()">Usar API geocodificación</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading">Guardar</button>
+      </div>
+    </form>
+  </mat-card>
+</section>

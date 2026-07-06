@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DriveGo conecta estudiantes con escuelas de manejo y permite reservar clases en linea.">
+  <title>DriveGo | Reserva clases de manejo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#inicio" class="brand"><span>DG</span>DriveGo</a>
+    <nav>
+      <a href="#escuelas">Escuelas</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#admin">Admin</a>
+      <a href="terminos.html">Terminos</a>
+    </nav>
+    <a class="btn small" href="http://localhost:4200/login">Iniciar sesion</a>
+  </header>
+
+  <main id="inicio" class="hero">
+    <section class="copy">
+      <p class="pill">DRIVEGO · Plataforma web responsive</p>
+      <h1>Encuentra la mejor escuela de manejo y reserva tu clase</h1>
+      <p class="lead">Compara precios, ubicacion, escuelas confiables y disponibilidad en un solo lugar. DriveGo integra reservas, seguridad JWT, reportes administrativos y servicios externos de mapa y clima.</p>
+      <div class="actions">
+        <a class="btn" href="http://localhost:4200/escuelas">Explorar escuelas</a>
+        <a class="btn ghost" href="#funciones">Como funciona</a>
+      </div>
+      <div class="stats">
+        <article><strong>JWT</strong><span>Login y roles</span></article>
+        <article><strong>2 APIs</strong><span>Mapa y clima</span></article>
+        <article><strong>Admin</strong><span>Reportes</span></article>
+      </div>
+    </section>
+    <section class="visual">
+      <div class="pin one">⌖</div><div class="pin two">★</div>
+      <div class="circle big"></div><div class="circle small"></div>
+      <div class="car"><div class="window"></div><div class="body"></div><span class="wheel l"></span><span class="wheel r"></span></div>
+      <div class="toast"><span></span><b>Reserva confirmada</b><small>Clase practica · 07:00 PM</small></div>
+    </section>
+  </main>
+
+  <section id="funciones" class="section">
+    <p class="pill blue">FUNCIONES IMPLEMENTADAS</p>
+    <h2>Una landing coherente con el sistema real</h2>
+    <p class="center">El visitante entiende de inmediato que DriveGo no es solo una pagina informativa: tiene catalogo, login, reservas, mis reservas, dashboard y reportes.</p>
+    <div class="mock-grid">
+      <article class="mock wide"><div class="mocknav">DriveGo <span>Inicio · Escuelas · Reservas</span></div><h3>Encuentra escuelas cerca de ti</h3><p>Busqueda, filtros y comparacion.</p><a>Explorar escuelas</a></article>
+      <article class="mock"><h3>Login seguro</h3><i></i><i></i><a>Iniciar sesion</a><small>JWT + roles</small></article>
+      <article class="mock"><h3>Registro</h3><i></i><i></i><i></i><a>Registrarme</a></article>
+    </div>
+  </section>
+
+  <section id="escuelas" class="section soft">
+    <p class="pill blue">CATALOGO</p>
+    <h2>Listado, filtros y detalle de escuela</h2>
+    <div class="catalog">
+      <aside><b>Filtros</b><span>Distrito</span><em>Santiago de Surco</em><span>Precio</span><em>Menor a mayor</em></aside>
+      <article><b>Auto Escuela Peru</b><small>Santiago de Surco</small><strong>★ 4.8</strong><p>Desde S/ 450</p></article>
+      <article><b>Maneja Seguro</b><small>San Miguel</small><strong>★ 4.9</strong><p>Desde S/ 400</p></article>
+      <article><b>Conduce Ya</b><small>La Molina</small><strong>★ 4.6</strong><p>Desde S/ 500</p></article>
+    </div>
+  </section>
+
+  <section id="reservas" class="section">
+    <p class="pill blue">RESERVAS</p>
+    <h2>Horarios, confirmacion y seguimiento</h2>
+    <div class="reservation">
+      <article><h3>Selecciona fecha</h3><div class="hours"><span>07:00 AM</span><span>08:00 AM</span><span>10:00 AM</span><span>02:00 PM</span><span>04:00 PM</span><span class="ok">07:00 PM</span></div></article>
+      <article><h3>Resumen</h3><p><b>Escuela:</b> Maneja Seguro</p><p><b>Estado:</b> Pendiente</p><a>Confirmar reserva</a></article>
+      <article class="success"><strong>✓</strong><h3>Reserva realizada con exito</h3><p>Disponible en Mis reservas.</p></article>
+    </div>
+  </section>
+
+  <section id="admin" class="admin">
+    <div>
+      <p class="pill light">PANEL ADMINISTRATIVO</p>
+      <h2>Gestion, reportes y evidencias para la rubrica</h2>
+      <p>El administrador revisa metricas, escuelas, usuarios y reservas para sustentar funcionalidades de negocio.</p>
+    </div>
+    <div class="dashboard"><aside>DriveGo Admin<span>Dashboard</span><span>Usuarios</span><span>Escuelas</span><span>Reservas</span></aside><main><div class="kpis"><b>125<small>Usuarios</small></b><b>28<small>Escuelas</small></b><b>342<small>Reservas</small></b></div><div class="bars"><span></span><span></span><span></span><span></span><span></span></div></main></div>
+  </section>
+
+  <footer><strong>DriveGo</strong><span>Proyecto academico UPC · Arquitectura de Aplicaciones Web</span><a href="terminos.html">Terminos y condiciones</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<section class="page reserve-layout">
+  <mat-card class="summary" *ngIf="escuela">
+    <span class="badge">Reserva online</span>
+    <h1>{{ escuela.nombre }}</h1>
+    <p>{{ escuela.descripcion }}</p>
+    <div class="summary-grid">
+      <div><strong>Ciudad</strong><span>{{ escuela.ciudad }} / {{ escuela.distrito }}</span></div>
+      <div><strong>Precio</strong><span>S/ {{ escuela.precio | number:'1.2-2' }}</span></div>
+      <div><strong>Rating</strong><span>⭐ {{ escuela.calificacionPromedio }}</span></div>
+      <div><strong>Teléfono</strong><span>{{ escuela.telefono }}</span></div>
+    </div>
+    <div class="weather" *ngIf="weather">🌤️ {{ weather.temperatura }}°C · Viento {{ weather.viento }} km/h · {{ weather.fuente }}</div>
+  </mat-card>
+
+  <mat-card class="reserve-card">
+    <h2>Selecciona fecha y hora</h2>
+    <form [formGroup]="form" (ngSubmit)="reservar()" class="form" aria-label="Formulario de reserva">
+      <mat-form-field appearance="outline"><mat-label>Fecha</mat-label><input matInput type="date" formControlName="fecha"></mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Hora</mat-label><input matInput type="time" formControlName="hora"></mat-form-field>
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading">Confirmar reserva</button>
+    </form>
+  </mat-card>
+</section>

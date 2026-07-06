@@ -1,0 +1,55 @@
+<section class="page">
+  <span class="badge">Business Intelligence</span>
+  <h1 class="section-title">Reportes DriveGo</h1>
+  <p class="section-subtitle">Indicadores para la toma de decisiones: reservas, ingresos estimados, escuelas con mayor demanda y ciudades con más actividad.</p>
+
+  <div class="kpi-grid" *ngIf="resumen">
+    <mat-card><span>Usuarios</span><strong>{{resumen.totalUsuarios}}</strong></mat-card>
+    <mat-card><span>Escuelas</span><strong>{{resumen.totalEscuelas}}</strong></mat-card>
+    <mat-card><span>Reservas</span><strong>{{resumen.totalReservas}}</strong></mat-card>
+    <mat-card><span>Ingresos estimados</span><strong>S/ {{resumen.ingresosEstimados | number:'1.2-2'}}</strong></mat-card>
+  </div>
+
+  <div class="report-grid">
+    <mat-card class="chart-card">
+      <h2>Reservas por estado</h2>
+      <div *ngFor="let item of porEstado" class="bar-row">
+        <span>{{ item.etiqueta }}</span>
+        <div class="bar"><i [style.width.%]="(item.cantidad / max(porEstado)) * 100"></i></div>
+        <strong>{{ item.cantidad }}</strong>
+      </div>
+    </mat-card>
+    <mat-card class="chart-card">
+      <h2>Reservas por ciudad</h2>
+      <div *ngFor="let item of porCiudad" class="bar-row">
+        <span>{{ item.etiqueta }}</span>
+        <div class="bar"><i [style.width.%]="(item.cantidad / max(porCiudad)) * 100"></i></div>
+        <strong>{{ item.cantidad }}</strong>
+      </div>
+    </mat-card>
+  </div>
+
+  <mat-card class="table-card table-wrap">
+    <h2>Ranking de escuelas</h2>
+    <table mat-table [dataSource]="porEscuela" aria-label="Reporte de reservas por escuela">
+      <ng-container matColumnDef="escuelaNombre"><th mat-header-cell *matHeaderCellDef>Escuela</th><td mat-cell *matCellDef="let r">{{r.escuelaNombre}}</td></ng-container>
+      <ng-container matColumnDef="ciudad"><th mat-header-cell *matHeaderCellDef>Ciudad</th><td mat-cell *matCellDef="let r">{{r.ciudad}}</td></ng-container>
+      <ng-container matColumnDef="totalReservas"><th mat-header-cell *matHeaderCellDef>Reservas</th><td mat-cell *matCellDef="let r">{{r.totalReservas}}</td></ng-container>
+      <ng-container matColumnDef="ingresosEstimados"><th mat-header-cell *matHeaderCellDef>Ingresos</th><td mat-cell *matCellDef="let r">S/ {{r.ingresosEstimados | number:'1.2-2'}}</td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedEscuela"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedEscuela;"></tr>
+    </table>
+  </mat-card>
+
+  <mat-card class="table-card table-wrap">
+    <h2>Próximas reservas</h2>
+    <table mat-table [dataSource]="proximas" aria-label="Próximas reservas">
+      <ng-container matColumnDef="usuarioNombre"><th mat-header-cell *matHeaderCellDef>Usuario</th><td mat-cell *matCellDef="let r">{{r.usuarioNombre}}</td></ng-container>
+      <ng-container matColumnDef="escuelaNombre"><th mat-header-cell *matHeaderCellDef>Escuela</th><td mat-cell *matCellDef="let r">{{r.escuelaNombre}}</td></ng-container>
+      <ng-container matColumnDef="fecha"><th mat-header-cell *matHeaderCellDef>Fecha</th><td mat-cell *matCellDef="let r">{{r.fecha}} {{r.hora}}</td></ng-container>
+      <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>Estado</th><td mat-cell *matCellDef="let r">{{r.estado}}</td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedProximas"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedProximas;"></tr>
+    </table>
+  </mat-card>
+</section>

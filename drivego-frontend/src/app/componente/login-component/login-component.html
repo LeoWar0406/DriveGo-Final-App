@@ -1,0 +1,41 @@
+<section class="auth-page">
+  <div class="auth-copy">
+    <span class="badge">Acceso seguro con JWT</span>
+    <h1>Entra a DriveGo y reserva tu siguiente clase.</h1>
+    <p>Usa las credenciales demo para probar el flujo completo:</p>
+    <div class="demo card">
+      <strong>Admin:</strong> admin&#64;drivego.com / 123456<br>
+      <strong>Usuario:</strong> leo&#64;gmail.com / 123456
+    </div>
+  </div>
+
+  <mat-card class="auth-card">
+    <mat-tab-group>
+      <mat-tab label="Iniciar sesión">
+        <form [formGroup]="loginForm" (ngSubmit)="login()" class="form" aria-label="Formulario de inicio de sesión">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" autocomplete="email" aria-label="Correo electrónico">
+            <mat-icon matSuffix>mail</mat-icon>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Contraseña</mat-label>
+            <input matInput formControlName="password" type="password" autocomplete="current-password" aria-label="Contraseña">
+            <mat-icon matSuffix>lock</mat-icon>
+          </mat-form-field>
+          <button mat-flat-button color="primary" class="full-width" type="submit" [disabled]="loading || loginForm.invalid">Ingresar</button>
+        </form>
+      </mat-tab>
+      <mat-tab label="Registrarse">
+        <form [formGroup]="registerForm" (ngSubmit)="register()" class="form" aria-label="Formulario de registro">
+          <mat-form-field appearance="outline" class="full-width"><mat-label>Nombre</mat-label><input matInput formControlName="nombre" aria-label="Nombre completo"></mat-form-field>
+          <mat-form-field appearance="outline" class="full-width"><mat-label>Email</mat-label><input matInput type="email" formControlName="email" aria-label="Correo electrónico"></mat-form-field>
+          <mat-form-field appearance="outline" class="full-width"><mat-label>Contraseña</mat-label><input matInput type="password" formControlName="password" aria-label="Contraseña nueva"></mat-form-field>
+          <button mat-flat-button color="primary" class="full-width" type="submit" [disabled]="loading || registerForm.invalid">Crear cuenta</button>
+        </form>
+      </mat-tab>
+    </mat-tab-group>
+    <p *ngIf="error" class="error" role="alert">{{ error }}</p>
+    <a routerLink="/" class="back">Volver al landing</a>
+  </mat-card>
+</section>

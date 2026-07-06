@@ -1,0 +1,51 @@
+<section class="page">
+  <div class="header-row">
+    <div>
+      <span class="badge">Catálogo DriveGo</span>
+      <h1 class="section-title">Escuelas disponibles</h1>
+      <p class="section-subtitle">Compara escuelas por ubicación, precio y reputación. Los administradores pueden crear, editar y eliminar escuelas.</p>
+    </div>
+    <a *ngIf="auth.isAdmin()" mat-flat-button color="primary" routerLink="/admin/escuelas/nuevo">Nueva escuela</a>
+  </div>
+
+  <mat-card class="filters">
+    <mat-form-field appearance="outline"><mat-label>Ciudad</mat-label><input matInput [(ngModel)]="ciudad" aria-label="Filtrar por ciudad"></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Nombre</mat-label><input matInput [(ngModel)]="nombre" aria-label="Filtrar por nombre"></mat-form-field>
+    <button mat-flat-button color="primary" (click)="listar()">Buscar</button>
+    <button mat-stroked-button color="primary" (click)="limpiar()">Limpiar</button>
+  </mat-card>
+
+  <div class="school-grid">
+    <article *ngFor="let escuela of escuelas" class="school card">
+      <div class="school-top">
+        <span class="city">{{ escuela.ciudad }} · {{ escuela.distrito || 'Zona urbana' }}</span>
+        <span class="rating">⭐ {{ escuela.calificacionPromedio || 4.5 }}</span>
+      </div>
+      <h2>{{ escuela.nombre }}</h2>
+      <p>{{ escuela.descripcion }}</p>
+      <div class="meta"><span>📍 {{ escuela.direccion || 'Dirección por confirmar' }}</span><span>☎ {{ escuela.telefono || 'No registrado' }}</span></div>
+      <strong class="price">S/ {{ escuela.precio | number:'1.2-2' }}</strong>
+      <div *ngIf="escuela.idEscuela && weatherBySchool[escuela.idEscuela]" class="weather">
+        🌤️ {{ weatherBySchool[escuela.idEscuela].temperatura }}°C · Viento {{ weatherBySchool[escuela.idEscuela].viento }} km/h · {{ weatherBySchool[escuela.idEscuela].fuente }}
+      </div>
+      <div class="actions">
+        <button mat-flat-button color="primary" (click)="reservar(escuela)">Reservar</button>
+        <button mat-stroked-button color="primary" (click)="consultarClima(escuela)">Ver clima</button>
+        <a *ngIf="auth.isAdmin()" mat-button [routerLink]="['/admin/escuelas', escuela.idEscuela]">Editar</a>
+        <button *ngIf="auth.isAdmin()" mat-button color="warn" (click)="eliminar(escuela)">Eliminar</button>
+      </div>
+    </article>
+  </div>
+
+  <mat-card class="table-card table-wrap">
+    <table mat-table [dataSource]="escuelas" aria-label="Tabla de escuelas de manejo">
+      <ng-container matColumnDef="nombre"><th mat-header-cell *matHeaderCellDef>Escuela</th><td mat-cell *matCellDef="let e">{{e.nombre}}</td></ng-container>
+      <ng-container matColumnDef="ubicacion"><th mat-header-cell *matHeaderCellDef>Ubicación</th><td mat-cell *matCellDef="let e">{{e.ciudad}} / {{e.distrito}}</td></ng-container>
+      <ng-container matColumnDef="precio"><th mat-header-cell *matHeaderCellDef>Precio</th><td mat-cell *matCellDef="let e">S/ {{e.precio}}</td></ng-container>
+      <ng-container matColumnDef="calificacion"><th mat-header-cell *matHeaderCellDef>Rating</th><td mat-cell *matCellDef="let e">{{e.calificacionPromedio}}</td></ng-container>
+      <ng-container matColumnDef="acciones"><th mat-header-cell *matHeaderCellDef>Acciones</th><td mat-cell *matCellDef="let e"><button mat-button color="primary" (click)="reservar(e)">Reservar</button></td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+</section>
